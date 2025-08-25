@@ -1,0 +1,31 @@
+namespace test;
+
+use database\sql\open;
+
+$db = open("sqlite", "./test.db");
+
+echo "数据库连接成功！\n";
+
+$db->ping();
+
+echo "数据库ping成功！\n";
+
+// 创建测试表
+$db->exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, age INTEGER, name TEXT, coin REAL, create_at TEXT)");
+
+echo "表创建成功！\n";
+
+// 插入测试数据
+$db->exec("INSERT OR REPLACE INTO users (id, age, name, coin, create_at) VALUES (1, 25, '张三', 100.50, '2024-01-01')");
+
+echo "数据插入成功！\n";
+
+$rows = $db->query("SELECT id, age, name, coin, create_at FROM users");
+
+for ;$rows->next(); {
+    $rows->scan($id, $age, $name, $coin, $create_at);
+
+    echo "id: {$id}, age: {$age}, name: {$name}, coin: {$coin}, create_at: {$create_at}\n";
+}
+
+echo "SQLite测试完成！\n";

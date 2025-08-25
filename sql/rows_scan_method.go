@@ -34,7 +34,7 @@ func (h *RowsScanMethod) GetModifier() data.Modifier { return data.ModifierPubli
 func (h *RowsScanMethod) GetIsStatic() bool          { return true }
 func (h *RowsScanMethod) GetParams() []data.GetValue {
 	return []data.GetValue{
-		node.NewParameters(nil, "dest", 0, nil, nil),
+		node.NewParametersReference(nil, "dest", 0, nil, nil),
 	}
 }
 
