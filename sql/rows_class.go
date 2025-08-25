@@ -52,6 +52,7 @@ func (s *RowsClass) GetName() string                            { return "databa
 func (s *RowsClass) GetExtend() *string                         { return nil }
 func (s *RowsClass) GetImplements() []string                    { return nil }
 func (s *RowsClass) AsString() string                           { return "Rows{}" }
+func (s *RowsClass) GetSource() any                             { return s.source }
 func (s *RowsClass) GetProperty(_ string) (data.Property, bool) { return nil, false }
 func (s *RowsClass) GetProperties() map[string]data.Property    { return nil }
 func (s *RowsClass) GetMethod(name string) (data.Method, bool) {

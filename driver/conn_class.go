@@ -6,15 +6,6 @@ import (
 	"github.com/php-any/origami/node"
 )
 
-func NewConnClass() data.ClassStmt {
-	return &ConnClass{
-		source:  nil,
-		begin:   &ConnBeginMethod{source: nil},
-		close:   &ConnCloseMethod{source: nil},
-		prepare: &ConnPrepareMethod{source: nil},
-	}
-}
-
 func NewConnClassFrom(source driversrc.Conn) data.ClassStmt {
 	return &ConnClass{
 		source:  source,
@@ -40,6 +31,7 @@ func (s *ConnClass) GetName() string                            { return "databa
 func (s *ConnClass) GetExtend() *string                         { return nil }
 func (s *ConnClass) GetImplements() []string                    { return nil }
 func (s *ConnClass) AsString() string                           { return "Conn{}" }
+func (s *ConnClass) GetSource() any                             { return s.source }
 func (s *ConnClass) GetProperty(_ string) (data.Property, bool) { return nil, false }
 func (s *ConnClass) GetProperties() map[string]data.Property    { return nil }
 func (s *ConnClass) GetMethod(name string) (data.Method, bool) {

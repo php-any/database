@@ -2,8 +2,8 @@ package sql
 
 import (
 	sqlsrc "database/sql"
+	"github.com/php-any/database/driver"
 	"github.com/php-any/origami/data"
-	"github.com/php-any/origami/std/database/driver"
 )
 
 type DBDriverMethod struct {

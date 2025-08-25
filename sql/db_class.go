@@ -91,6 +91,7 @@ func (s *DBClass) GetName() string                            { return "database
 func (s *DBClass) GetExtend() *string                         { return nil }
 func (s *DBClass) GetImplements() []string                    { return nil }
 func (s *DBClass) AsString() string                           { return "DB{}" }
+func (s *DBClass) GetSource() any                             { return s.source }
 func (s *DBClass) GetProperty(_ string) (data.Property, bool) { return nil, false }
 func (s *DBClass) GetProperties() map[string]data.Property    { return nil }
 func (s *DBClass) GetMethod(name string) (data.Method, bool) {

@@ -67,6 +67,7 @@ func (s *TxClass) GetName() string                            { return "database
 func (s *TxClass) GetExtend() *string                         { return nil }
 func (s *TxClass) GetImplements() []string                    { return nil }
 func (s *TxClass) AsString() string                           { return "Tx{}" }
+func (s *TxClass) GetSource() any                             { return s.source }
 func (s *TxClass) GetProperty(_ string) (data.Property, bool) { return nil, false }
 func (s *TxClass) GetProperties() map[string]data.Property    { return nil }
 func (s *TxClass) GetMethod(name string) (data.Method, bool) {

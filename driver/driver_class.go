@@ -6,13 +6,6 @@ import (
 	"github.com/php-any/origami/node"
 )
 
-func NewDriverClass() data.ClassStmt {
-	return &DriverClass{
-		source: nil,
-		open:   &DriverOpenMethod{source: nil},
-	}
-}
-
 func NewDriverClassFrom(source driversrc.Driver) data.ClassStmt {
 	return &DriverClass{
 		source: source,
@@ -34,6 +27,7 @@ func (s *DriverClass) GetName() string                            { return "data
 func (s *DriverClass) GetExtend() *string                         { return nil }
 func (s *DriverClass) GetImplements() []string                    { return nil }
 func (s *DriverClass) AsString() string                           { return "Driver{}" }
+func (s *DriverClass) GetSource() any                             { return s.source }
 func (s *DriverClass) GetProperty(_ string) (data.Property, bool) { return nil, false }
 func (s *DriverClass) GetProperties() map[string]data.Property    { return nil }
 func (s *DriverClass) GetMethod(name string) (data.Method, bool) {

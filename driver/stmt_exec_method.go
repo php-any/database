@@ -20,7 +20,7 @@ func (h *StmtExecMethod) Call(ctx data.Context) (data.GetValue, data.Control) {
 
 	arg0 := make([]driversrc.Value, 0)
 	for _, v := range a0.(*data.ArrayValue).Value {
-		arg0 = append(arg0, v)
+		arg0 = append(arg0, v.(driversrc.Value))
 	}
 
 	ret0, err := h.source.Exec(arg0)

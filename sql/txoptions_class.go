@@ -37,6 +37,7 @@ func (s *TxOptionsClass) GetName() string         { return "database\\sql\\TxOpt
 func (s *TxOptionsClass) GetExtend() *string      { return nil }
 func (s *TxOptionsClass) GetImplements() []string { return nil }
 func (s *TxOptionsClass) AsString() string        { return "TxOptions{}" }
+func (s *TxOptionsClass) GetSource() any          { return s.source }
 func (s *TxOptionsClass) GetProperty(name string) (data.Property, bool) {
 	switch name {
 	case "Isolation":
